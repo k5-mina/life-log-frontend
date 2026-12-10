@@ -1,5 +1,5 @@
 <section class="search">
-  <app-search-condition />
+  <app-search-condition (searchRequested)="onSearch($event)" />
 
   <app-search-result />
 </section>

@@ -4,7 +4,7 @@
       <mat-panel-title class="panel-title"> 検索条件 </mat-panel-title>
     </mat-expansion-panel-header>
 
-    <form [formGroup]="searchCondition">
+    <form [formGroup]="searchCondition" (ngSubmit)="onSearch()">
       <div class="search-conditions">
         <div class="date-time-row">
           <div class="search-row">
@@ -60,13 +60,15 @@
               <label class="segment duration-segment">
                 <input
                   type="checkbox"
-                  [value]="option"
-                  [checked]="searchCondition.controls.durationCategories.value.includes(option)"
+                  [value]="option.value"
+                  [checked]="
+                    searchCondition.controls.durationCategories.value.includes(option.value)
+                  "
                   (change)="onDurationChange($event)"
                 />
                 <span class="segment__label">
                   <span class="segment__check" aria-hidden="true"> ✓ </span>
-                  {{ option }}
+                  {{ option.label }}
                 </span>
               </label>
             }
@@ -95,16 +97,16 @@
         </fieldset>
 
         <fieldset class="form-row button-row">
-          <legend>騒音レベル</legend>
+          <legend>音の大きさ</legend>
 
           <div class="segments">
-            @for (option of noiseLevelOptions; track option) {
+            @for (option of soundLevelOptions; track option) {
               <label class="segment noise-level-segment">
                 <input
                   type="checkbox"
                   [value]="option"
-                  [checked]="searchCondition.controls.noiseLevels.value.includes(option)"
-                  (change)="onNoiseLevelChange($event)"
+                  [checked]="searchCondition.controls.soundLevels.value.includes(option)"
+                  (change)="onSoundLevelChange($event)"
                 />
                 <span class="segment__label">
                   <span class="segment__check" aria-hidden="true"> ✓ </span>
